@@ -3,6 +3,40 @@
 All notable changes to Depthcut. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.1.2-alpha] — 2026-11-29
+
+### Auto Montage (alpha, *File → Auto Montage*)
+- **Clips + a song in, a montage out:** finds the kills, cuts on the song's drop and strong beats, pins each kill to a beat with velocity ramps, and builds both a 16:9 cut and a 9:16 cut with a beat-matched outro. Valorant only for now; a game filter picks the clips, or **Use Project Media** works from what's already imported.
+- **Song drop finder:** picks a smart start for the song, with a waveform drop picker to choose it yourself. The montage fills the chosen length from the clips it used instead of stopping short.
+- **Cleaner picks:** drops Medal double-saves of the same moment, avoids scoreboards and menus, folds round-end awards in, trims your own death, gives rare highlights a bonus and adds light hits on earlier kills of a streak. Reload jump-cuts tighten the gaps between kills.
+- **Styles and transitions:** style vibes, whip and zoom transitions, a 9:16 kill zoom, and a **Feed Top + Square** 9:16 layout with a stacked killfeed card. The 9:16 cut can be opened as its own timeline.
+- **Command line:** `--vertical` builds the 9:16 cut without opening the window.
+
+### Kill detection
+- **Three tiers, best first:** Medal bookmarks → the Valorant HUD (the killfeed's own-row colour first, then two tiny CNNs that watch the kill banner) → an opt-in by-ear guess. Everything runs locally.
+- **Bench on 41 Medal Valorant clips (in-sample):** killfeed recall 0.986 / precision 0.958; kill banner alone 0.884 / 0.953.
+- Auto Montage no longer cuts away before you see the kill: killfeed kills were snapped up to 0.7 s back to a gunshot (now 0.35 s at most), and every cut now holds at least about 0.75 s after its last kill.
+- Close kills in the banner are split, an `Esc` menu re-popping the banner is ignored, and nearby snapshots stay distinct. *Known gap:* banner-only kills under ~0.5 s apart can still merge into one (the killfeed and Medal bookmarks split them).
+
+### UI
+- Clearer preset **Apply** labels and overwrite wording, a quick-start card in an empty project, and **Help → Report a Problem**.
+
+### Fixes
+- The preview no longer flickers to black while frames load (it holds the nearest cached frame).
+- Playback no longer lags or drops to black at cuts: the next clip's decoder opens and seeks half a second before the cut, and a clip shown in two places at once (a transition inside one clip, a frozen killfeed row over its own clip) gets a decoder per place instead of one seeking back and forth.
+- Audio loads before thumbnails, so a new project plays sound sooner.
+- Game-audio copies of a project clip are named after their audio track instead of showing one name twice.
+
+### Editions & licence
+- Studio tools (scopes, colour management and node grading, masks, trackers and stabilization, multicam, auditions, FCPXML / EDL / OTIO / AAF, VST3 / CLAP, voiceover, transcript editing, stems export and the render queue) moved to a separate **Depthcut Pro** build, which isn't available yet. Local AI (captions, AI mattes, voice isolation, Auto Montage, kill detection) stays in Depthcut.
+- The licence changed to proprietary freeware; see `LICENSE`.
+
+### Removed
+- AI Copilot.
+
+### Website
+- A post-download tips dialog, the code-signing goal, a `/packs` page, a muted Auto Montage preview loop and an FAQ.
+
 ## [0.1.1-alpha] — 2026-11-28
 
 ### Montage presets & velocity

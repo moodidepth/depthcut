@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Depthcut","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","url":"https://depthcut.com/","downloadUrl":"https://github.com/moodidepth/depthcut/releases","softwareVersion":"0.1.1-alpha","author":{"@type":"Person","name":"Moodi Depth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Depthcut","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","url":"https://depthcut.com/","downloadUrl":"https://github.com/moodidepth/depthcut/releases","softwareVersion":"0.1.2-alpha","author":{"@type":"Person","name":"Moodi Depth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
 </head>
 <body>
@@ -33,6 +33,7 @@
       <a href="#features">Features</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#requirements">Requirements</a>
+      <a href="#faq">FAQ</a>
       <a class="nav-keep" href="packs.html">Packs</a>
       <a href="https://github.com/moodidepth/depthcut">GitHub</a>
       <a class="nav-cta" href="#download">Download</a>
@@ -44,9 +45,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow"><span class="pill">Alpha</span> v0.1.1 for Windows 10/11</p>
+    <p class="eyebrow"><span class="pill">Alpha</span> v0.1.2 for Windows 10/11</p>
     <h1>A fast, free video editor <br>that runs on your GPU.</h1>
-    <p class="lede">Depthcut is built for gaming montages and short-form edits. It has a magnetic timeline, color grading, a real audio mixer and auto-captions, and exports with your NVIDIA, AMD or Intel encoder. No subscription and no watermark.</p>
+    <p class="lede">Depthcut is built for gaming montages and Shorts. Drop in your clips and a song: Auto Montage finds the kills, cuts on the beat and makes a 9:16 version too. Then finish it on a magnetic timeline and export with your NVIDIA, AMD or Intel encoder. No subscription and no watermark.</p>
     <div class="cta-row" id="download">
       <a class="btn btn-primary" id="dl-btn" href="https://github.com/moodidepth/depthcut/releases">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><rect x="0" y="0" width="9.4" height="9.4"/><rect x="10.6" y="0" width="9.4" height="9.4"/><rect x="0" y="10.6" width="9.4" height="9.4"/><rect x="10.6" y="10.6" width="9.4" height="9.4"/></svg>
@@ -66,45 +67,60 @@
 <section class="section" id="features">
   <div class="wrap">
     <h2>What's in it</h2>
-    <p class="section-lede">One developer, built since 2022, written in Rust. Effects, color and scopes render in GPU compute shaders.</p>
+    <p class="section-lede">One developer, built since 2022, written in Rust. Effects, color and the montage tools render in GPU compute shaders.</p>
     <div class="grid">
       <article class="card">
+        <h3>Auto Montage <span class="tag">alpha</span></h3>
+        <p>Drop in your clips and a song. Depthcut finds the kills, cuts on the drop and the strong beats, and builds a 16:9 cut and a 9:16 cut with a beat-matched outro. Valorant only for now.</p>
+      </article>
+      <article class="card">
+        <h3>Beat Velocity</h3>
+        <p>Beat detection with velocity curves pinned to the beat, so every kill lands on one. Zoom punch on one key, and 16 stackable CS2 and Valorant presets for motion blur, shake, velocity and color.</p>
+      </article>
+      <article class="card">
+        <h3>9:16 Split-Crop</h3>
+        <p>Turn a 16:9 clip into a Short in one click: Gaming 9:16 Reframe, a Feed Top + Square layout with a stacked killfeed card, kill zooms, and Center Fit with a blurred background.</p>
+      </article>
+      <article class="card">
+        <h3>Visual + Medal kill sync</h3>
+        <p>Reads Medal's kill bookmarks, or watches the Valorant killfeed and kill banner on your PC. Kills show as badges on the timeline and snap to the nearest beats.</p>
+      </article>
+      <article class="card">
         <h3>Magnetic timeline</h3>
-        <p>Ripple editing, connected clips, compound clips and secondary storylines. Blade, trim, slip and slide, plus auditions, multicam and three-point edits. Unlimited undo, with an autosave every 30 seconds.</p>
+        <p>Ripple editing, connected and compound clips, secondary storylines, blade, trim, slip and slide, transitions and keyframes on every parameter. Unlimited undo, with an autosave every 30 seconds.</p>
       </article>
       <article class="card">
-        <h3>Montage tools</h3>
-        <p>Zoom punch with one key, beat detection with pinned velocity curves, and Medal kill sync plus by-ear VOD kill scanning. Includes 9:16 split-crop and 16 stackable CS2 and Valorant presets across RSMB, impact shake, velocity and CC.</p>
+        <h3>Color &amp; AI mattes</h3>
+        <p>Color wheels, basic correction and <code>.cube</code> LUTs. Put titles and glow behind the player with Behind Subject (local AI mattes) and track mattes, and use transparent PNG, WebM and ProRes 4444 overlays.</p>
       </article>
       <article class="card">
-        <h3>Color &amp; compositing</h3>
-        <p>Color management, wheels, curves, HSL qualifiers and a node graph, plus stacked clip masks (feather, expand, Bézier), Behind Subject track mattes and native RGBA alpha media with ProRes 4444 proxies. Also <code>.cube</code> LUTs, HDR export and GPU scopes.</p>
+        <h3>Audio that mixes itself</h3>
+        <p>Music, game and SFX lanes, a track picker for multi-track Medal and OBS recordings, look-ahead ducking, −14 LUFS normalize, EQ and dynamics, and neural voice isolation <span class="tag">alpha</span>. A true-peak limiter keeps exports clean.</p>
       </article>
       <article class="card">
-        <h3>Audio mixer</h3>
-        <p>Buses with automation and LUFS metering, EQ, dynamics and restoration, −14 LUFS normalize and an always-on true-peak limiter for clean AAC/PCM exports. Look-ahead ducking lowers music before voice, matching preview to export.</p>
-      </article>
-      <article class="card">
-        <h3>Motion &amp; tracking</h3>
-        <p>Point, region and planar trackers, camera stabilization and scene-cut detection. Keyframes on every parameter, a graph editor with Bézier handles, roto masks, beat-pinned speed ramps and optical-flow retiming.</p>
+        <h3>Captions <span class="tag">alpha</span></h3>
+        <p>Offline Whisper speech-to-text on your GPU, word-by-word caption styles, and <code>.srt</code> import and export.</p>
       </article>
       <article class="card">
         <h3>Hardware export</h3>
-        <p>AV1, HEVC and H.264 through NVENC, AMF or Quick Sync. The app tests each encoder at start-up and lists only the ones that work. It falls back to x264 when there's no GPU encoder, and has a render queue.</p>
-      </article>
-      <article class="card">
-        <h3>Captions &amp; text editing <span class="tag">alpha</span></h3>
-        <p>Offline Whisper speech-to-text on your GPU, word-by-word caption styles and <code>.srt</code> import and export. Cut the edit by deleting words, filler words and pauses in the transcript.</p>
-      </article>
-      <article class="card">
-        <h3>Works with other tools</h3>
-        <p>FCPXML import and export, CMX 3600 EDL and OpenTimelineIO, plus AAF export for Avid and Pro Tools <span class="tag">alpha</span>. VST3 and CLAP plug-ins on mixer buses <span class="tag">alpha</span>.</p>
-      </article>
-      <article class="card">
-        <h3>Free, for real</h3>
-        <p>No account, no subscription and no watermark on exports. Your projects and media stay local on your PC.</p>
+        <p>AV1, HEVC and H.264 through NVENC, AMF or Quick Sync. The app tests each encoder at start-up and lists only the ones that work. It falls back to x264 when there's no GPU encoder.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section preview" id="preview">
+  <div class="wrap two-col preview-inner">
+    <div>
+      <h2>One click, one Short</h2>
+      <p>This 9:16 cut was made by Auto Montage from Medal Valorant clips and a song: kills found, cut on the beat, with the killfeed card on top.</p>
+      <p class="note">Auto Montage is in alpha and reads Valorant only for now. Every cut lands on a normal timeline, so you can change anything afterwards.</p>
+    </div>
+    <figure class="preview-video">
+      <video autoplay muted loop playsinline preload="metadata" poster="img/montage-916.jpg" width="360" height="640" aria-label="A 9:16 Valorant montage made by Auto Montage">
+        <source src="img/montage-916.mp4" type="video/mp4">
+      </video>
+    </figure>
   </div>
 </section>
 
@@ -113,8 +129,8 @@
     <h2>Screenshots</h2>
     <div class="gallery">
       <figure>
-        <button class="zoom" data-full="img/color.jpg" aria-label="Enlarge: color inspector"><img src="img/color-crop.jpg" width="1376" height="1000" loading="lazy" alt="Color inspector with color management, three color wheels and basic color controls"></button>
-        <figcaption>Color: wheels, LUTs, corrections and a node graph</figcaption>
+        <button class="zoom" data-full="img/color.jpg" aria-label="Enlarge: color inspector"><img src="img/color-crop.jpg" width="1376" height="1000" loading="lazy" alt="Color inspector with three color wheels and basic color controls"></button>
+        <figcaption>Color: wheels, LUTs and basic correction</figcaption>
       </figure>
       <figure>
         <button class="zoom" data-full="img/audio.jpg" aria-label="Enlarge: audio inspector"><img src="img/audio-crop.jpg" width="1376" height="1000" loading="lazy" alt="Audio inspector with volume, roles, loudness, fades and restoration settings"></button>
@@ -147,9 +163,31 @@
       <ol class="steps">
         <li><b>SmartScreen.</b> The builds aren't code-signed yet, so Windows may show <i>"Windows protected your PC"</i>. Click <b>More info → Run anyway</b>.</li>
         <li><b>FFmpeg.</b> Depthcut doesn't ship FFmpeg. If it's missing, a banner offers to download it (about 100 MB, checksum-verified) or lets you pick your own.</li>
-        <li><b>Alpha features.</b> Parts marked <i>alpha</i> in the app may not work reliably yet. These are auto-captions, the transcript editor, AI mattes, voice isolation, voiceover, AAF and plug-ins. Please <a href="https://github.com/moodidepth/depthcut/issues">report what breaks</a>.</li>
+        <li><b>Alpha features.</b> Parts marked <i>alpha</i> in the app may not work reliably yet. These are Auto Montage and the kill detector (Valorant only for now), auto-captions, AI mattes and voice isolation. Please <a href="https://github.com/moodidepth/depthcut/issues">report what breaks</a>.</li>
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Is it really free?</summary>
+      <p>Yes. There's no account, no subscription, no trial and no watermark on exports. Your projects and media stay on your PC. Depthcut is paid for by optional <a href="packs.html">montage packs</a> and <a data-kofi-url href="https://ko-fi.com/moodidepth">Ko-fi</a> support.</p>
+    </details>
+    <details>
+      <summary>Why does Windows SmartScreen warn me?</summary>
+      <p>The builds aren't code-signed yet, so Windows shows <i>"Windows protected your PC"</i> for an unknown publisher. Click <b>More info → Run anyway</b>. The warning goes away once the code-signing certificate is funded (see the goal above). You can check each download against <code>SHA256SUMS.txt</code> on the release page.</p>
+    </details>
+    <details>
+      <summary>Which GPUs work?</summary>
+      <p>Any DirectX 12 GPU with a Vulkan 1.2 driver, which every current NVIDIA, AMD and Intel driver includes. Export uses NVENC, AMF or Quick Sync when your GPU has one and falls back to x264 when it doesn't. Tested on Intel Arc A750, NVIDIA RTX 3080 and AMD RX 7800 XT.</p>
+    </details>
+    <details>
+      <summary>How does the FFmpeg setup work?</summary>
+      <p>Depthcut uses FFmpeg to import and export video but doesn't ship it. On first launch a banner offers a one-click download (about 100 MB, SHA-256 checked) into <code>%LOCALAPPDATA%\Depthcut\bin</code>. You can also point it at an <code>ffmpeg.exe</code> you already have, or run <code>winget install Gyan.FFmpeg</code> and restart.</p>
+    </details>
   </div>
 </section>
 
@@ -196,7 +234,7 @@
 <dialog id="thanks-modal" class="thanks-modal" aria-labelledby="thanks-title">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <div class="thanks-body">
-    <p class="eyebrow"><span class="pill">v0.1.1-alpha</span> Starting download</p>
+    <p class="eyebrow"><span class="pill">v0.1.2-alpha</span> Starting download</p>
     <h2 id="thanks-title">Your Depthcut download has started.</h2>
     <ul class="thanks-tips">
       <li><b>SmartScreen prompt?</b> Unsigned indie build — click <b>More info → Run anyway</b>.</li>
