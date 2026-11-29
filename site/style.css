@@ -259,3 +259,5 @@ dialog.thanks-modal .close {
 .footer { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 28px 0 40px; color: #7a8190; font-size: 14px; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .footer a { color: #9aa2b0; }
+.preset { margin-top: 12px; }
+.preset .muted { color: var(--muted); }
