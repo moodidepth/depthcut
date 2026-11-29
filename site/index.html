@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depthcut: free GPU video editor for Windows</title>
+<meta name="description" content="Depthcut is a fast, free, GPU-accelerated video editor for Windows. Magnetic timeline, color grading, audio mixing, captions and montage tools. No subscription, no watermark.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="canonical" href="https://depthcut.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Depthcut">
+<meta property="og:title" content="Depthcut: free GPU video editor for Windows">
+<meta property="og:description" content="Magnetic timeline, color grading, audio mixing, captions and montage tools. Free for Windows, no watermark.">
+<meta property="og:url" content="https://depthcut.com/">
+<meta property="og:image" content="https://depthcut.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Depthcut","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","url":"https://depthcut.com/","downloadUrl":"https://github.com/moodidepth/depthcut/releases","softwareVersion":"0.1.1-alpha","author":{"@type":"Person","name":"Moodi Depth"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="28" height="28">Depthcut</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#requirements">Requirements</a>
+      <a class="nav-keep" href="packs.html">Packs</a>
+      <a href="https://github.com/moodidepth/depthcut">GitHub</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="pill">Alpha</span> v0.1.1 for Windows 10/11</p>
+    <h1>A fast, free video editor <br>that runs on your GPU.</h1>
+    <p class="lede">Depthcut is built for gaming montages and short-form edits. It has a magnetic timeline, color grading, a real audio mixer and auto-captions, and exports with your NVIDIA, AMD or Intel encoder. No subscription and no watermark.</p>
+    <div class="cta-row" id="download">
+      <a class="btn btn-primary" id="dl-btn" href="https://github.com/moodidepth/depthcut/releases">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><rect x="0" y="0" width="9.4" height="9.4"/><rect x="10.6" y="0" width="9.4" height="9.4"/><rect x="0" y="10.6" width="9.4" height="9.4"/><rect x="10.6" y="10.6" width="9.4" height="9.4"/></svg>
+        <span>Download for Windows</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/moodidepth/depthcut/releases">
+        <span>All Releases &amp; Notes</span>
+      </a>
+    </div>
+    <p class="dl-meta" id="dl-meta">Installer or portable zip · 64-bit Windows · Free, no watermark</p>
+    <figure class="hero-shot">
+      <img src="img/editor.jpg" width="2000" height="1130" alt="The Depthcut editor: media browser on the left, viewer with a lower-third title in the middle, clip inspector on the right and the magnetic timeline below">
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>What's in it</h2>
+    <p class="section-lede">One developer, built since 2022, written in Rust. Effects, color and scopes render in GPU compute shaders.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Magnetic timeline</h3>
+        <p>Ripple editing, connected clips, compound clips and secondary storylines. Blade, trim, slip and slide, plus auditions, multicam and three-point edits. Unlimited undo, with an autosave every 30 seconds.</p>
+      </article>
+      <article class="card">
+        <h3>Montage tools</h3>
+        <p>Zoom punch with one key, beat detection with pinned velocity curves, and Medal kill sync plus by-ear VOD kill scanning. Includes 9:16 split-crop and 16 stackable CS2 and Valorant presets across RSMB, impact shake, velocity and CC.</p>
+      </article>
+      <article class="card">
+        <h3>Color &amp; compositing</h3>
+        <p>Color management, wheels, curves, HSL qualifiers and a node graph, plus stacked clip masks (feather, expand, Bézier), Behind Subject track mattes and native RGBA alpha media with ProRes 4444 proxies. Also <code>.cube</code> LUTs, HDR export and GPU scopes.</p>
+      </article>
+      <article class="card">
+        <h3>Audio mixer</h3>
+        <p>Buses with automation and LUFS metering, EQ, dynamics and restoration, −14 LUFS normalize and an always-on true-peak limiter for clean AAC/PCM exports. Look-ahead ducking lowers music before voice, matching preview to export.</p>
+      </article>
+      <article class="card">
+        <h3>Motion &amp; tracking</h3>
+        <p>Point, region and planar trackers, camera stabilization and scene-cut detection. Keyframes on every parameter, a graph editor with Bézier handles, roto masks, beat-pinned speed ramps and optical-flow retiming.</p>
+      </article>
+      <article class="card">
+        <h3>Hardware export</h3>
+        <p>AV1, HEVC and H.264 through NVENC, AMF or Quick Sync. The app tests each encoder at start-up and lists only the ones that work. It falls back to x264 when there's no GPU encoder, and has a render queue.</p>
+      </article>
+      <article class="card">
+        <h3>Captions &amp; text editing <span class="tag">alpha</span></h3>
+        <p>Offline Whisper speech-to-text on your GPU, word-by-word caption styles and <code>.srt</code> import and export. Cut the edit by deleting words, filler words and pauses in the transcript.</p>
+      </article>
+      <article class="card">
+        <h3>Works with other tools</h3>
+        <p>FCPXML import and export, CMX 3600 EDL and OpenTimelineIO, plus AAF export for Avid and Pro Tools <span class="tag">alpha</span>. VST3 and CLAP plug-ins on mixer buses <span class="tag">alpha</span>.</p>
+      </article>
+      <article class="card">
+        <h3>Free, for real</h3>
+        <p>No account, no subscription and no watermark on exports. Your projects and media stay local on your PC.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <figure>
+        <button class="zoom" data-full="img/color.jpg" aria-label="Enlarge: color inspector"><img src="img/color-crop.jpg" width="1376" height="1000" loading="lazy" alt="Color inspector with color management, three color wheels and basic color controls"></button>
+        <figcaption>Color: wheels, LUTs, corrections and a node graph</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom" data-full="img/audio.jpg" aria-label="Enlarge: audio inspector"><img src="img/audio-crop.jpg" width="1376" height="1000" loading="lazy" alt="Audio inspector with volume, roles, loudness, fades and restoration settings"></button>
+        <figcaption>Audio: roles, loudness, fades and restoration</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom" data-full="img/titles.jpg" aria-label="Enlarge: titles inspector"><img src="img/titles-crop.jpg" width="1376" height="1000" loading="lazy" alt="Titles inspector with title templates, text, font and shadow settings"></button>
+        <figcaption>Titles: templates, shapes and text styles</figcaption>
+      </figure>
+    </div>
+    <p class="credit">Footage: <i>Tears of Steel</i> and <i>Sintel</i>, © Blender Foundation, <a href="https://mango.blender.org">mango.blender.org</a> and <a href="https://durian.blender.org">durian.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="requirements">
+  <div class="wrap two-col">
+    <div>
+      <h2>System requirements</h2>
+      <dl class="specs">
+        <dt>OS</dt><dd>Windows 10 (1809 or later) or Windows 11, 64-bit</dd>
+        <dt>GPU</dt><dd>A DirectX 12 GPU with a Vulkan 1.2 driver. Every current NVIDIA, AMD and Intel driver includes one.</dd>
+        <dt>CPU</dt><dd>4 cores, any x86-64 Intel or AMD processor</dd>
+        <dt>RAM</dt><dd>8 GB, or 16 GB for 1440p and 4K timelines</dd>
+        <dt>Disk</dt><dd>200 MB, plus about 100 MB for FFmpeg</dd>
+      </dl>
+      <p class="note">Tested on Intel Arc A750, NVIDIA RTX 3080 and AMD RX 7800 XT. Linux builds from source but is experimental. macOS isn't supported yet.</p>
+    </div>
+    <div>
+      <h2>First launch</h2>
+      <ol class="steps">
+        <li><b>SmartScreen.</b> The builds aren't code-signed yet, so Windows may show <i>"Windows protected your PC"</i>. Click <b>More info → Run anyway</b>.</li>
+        <li><b>FFmpeg.</b> Depthcut doesn't ship FFmpeg. If it's missing, a banner offers to download it (about 100 MB, checksum-verified) or lets you pick your own.</li>
+        <li><b>Alpha features.</b> Parts marked <i>alpha</i> in the app may not work reliably yet. These are auto-captions, the transcript editor, AI mattes, voice isolation, voiceover, AAF and plug-ins. Please <a href="https://github.com/moodidepth/depthcut/issues">report what breaks</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section support">
+  <div class="wrap">
+    <div class="support-inner">
+      <img src="img/icon-192.png" alt="" width="72" height="72">
+      <div>
+        <h2>Keep it free</h2>
+        <p>Depthcut is made by Moodi Depth, one developer working with help from AI. Grab optional <a href="packs.html">Valorant montage packs</a> or help fund a Windows code-signing certificate to remove the SmartScreen warning for everyone.</p>
+      </div>
+      <div class="support-actions">
+        <a class="btn btn-ghost" href="packs.html">Browse Packs</a>
+        <a class="btn btn-kofi" data-kofi-url href="https://ko-fi.com/moodidepth">Support on Ko-fi</a>
+      </div>
+    </div>
+    <div class="goal-box">
+      <div class="goal-head">
+        <span>Windows Code-Signing Certificate Goal</span>
+        <span class="goal-num" data-goal-label>€0 / €150 raised</span>
+      </div>
+      <div class="goal-track" data-goal-track role="progressbar" aria-label="Windows code-signing goal" aria-valuemin="0" aria-valuenow="0" aria-valuemax="150">
+        <div class="goal-fill" data-goal-fill style="width:4%"></div>
+      </div>
+      <p class="goal-note">Removes Windows SmartScreen "Unknown publisher" warnings on future installers and updates for everyone.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Moodi Depth · All rights reserved · <a href="https://github.com/moodidepth/depthcut/blob/main/LICENSE">License</a></span>
+    <span><a href="packs.html">Packs</a> · <a href="https://github.com/moodidepth/depthcut/releases">Releases</a> · <a href="https://github.com/moodidepth/depthcut/issues">Report Issue</a></span>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <img alt="">
+</dialog>
+
+<dialog id="thanks-modal" class="thanks-modal" aria-labelledby="thanks-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div class="thanks-body">
+    <p class="eyebrow"><span class="pill">v0.1.1-alpha</span> Starting download</p>
+    <h2 id="thanks-title">Your Depthcut download has started.</h2>
+    <ul class="thanks-tips">
+      <li><b>SmartScreen prompt?</b> Unsigned indie build — click <b>More info → Run anyway</b>.</li>
+      <li><b>First launch:</b> Click the 1-click FFmpeg banner (~100 MB, SHA-256 verified) to unlock hardware export.</li>
+    </ul>
+
+    <div class="goal-box compact">
+      <div class="goal-head">
+        <span>Help remove SmartScreen for everyone</span>
+        <span class="goal-num" data-goal-label>€0 / €150 raised</span>
+      </div>
+      <div class="goal-track" data-goal-track role="progressbar" aria-label="Windows code-signing goal" aria-valuemin="0" aria-valuenow="0" aria-valuemax="150">
+        <div class="goal-fill" data-goal-fill style="width:4%"></div>
+      </div>
+      <div class="thanks-goal-row">
+        <span class="goal-note">Windows EV/OV code-signing certificate fund</span>
+        <a class="btn btn-sm btn-kofi" data-kofi-url href="https://ko-fi.com/moodidepth">Donate on Ko-fi</a>
+      </div>
+    </div>
+
+    <div class="pack-teaser">
+      <div>
+        <span class="tag">Optional pack</span>
+        <h3>Valorant Pro Montage Pack (€5)</h3>
+        <p>25 stackable <code>.json</code> presets, 12 Blender 3D RGBA <code>.webm</code> overlays, 16 WAV SFX &amp; 2 <code>.rcp</code> timelines — or try <a href="packs.html#starter">5 presets free</a>.</p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="packs.html">View Pack</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+Depthcut End-User License Agreement (Proprietary — All Rights Reserved)
+Copyright (c) 2026 Moodi Depth. All rights reserved.
+
+1. Ownership
+Depthcut (including its source code, compiled binaries, shaders, icons, branding,
+and documentation) is proprietary software owned exclusively by Moodi Depth and
+is protected by copyright laws and international copyright treaties. Depthcut is
+licensed to end users, not sold, and is NOT open-source software.
+
+2. Permitted Use
+Subject to these terms, Moodi Depth grants you a personal, non-exclusive,
+non-transferable, revocable license to download, install, and run the official
+compiled Depthcut application to create, edit, and export videos (including
+monetized or commercial videos on YouTube, TikTok, Shorts, Reels, or client
+projects) free of watermarks and royalties.
+
+3. Restrictions
+Without prior written permission from Moodi Depth, you may NOT:
+  (a) copy, publish, mirror, redistribute, or sublicense the Depthcut source
+      code or application binaries;
+  (b) modify, adapt, translate, or create derivative works based on Depthcut;
+  (c) reverse-engineer, decompile, disassemble, or attempt to extract the source
+      code or shaders of Depthcut, except to the narrow extent expressly
+      permitted by mandatory applicable law;
+  (d) sell, rent, lease, or bundle Depthcut or rebrand it as another product.
+
+4. Third-Party Components
+Depthcut incorporates open-source libraries under their respective permissive
+licenses; full attributions and license texts are provided in
+THIRD_PARTY_NOTICES.md. FFmpeg is not part of Depthcut and, when downloaded or
+supplied separately, is governed by its own license.
+
+5. Disclaimer of Warranty & Limitation of Liability
+DEPTHCUT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE
+FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
