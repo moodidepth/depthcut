@@ -3,6 +3,20 @@
 All notable changes to Depthcut. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+## [0.1.2-alpha.1] — 2026-11-30 (hotfix)
+
+### Help Improve Auto Montage (opt-in, off by default)
+- **Help → Help Improve Auto Montage:** share small kill-banner crops (128×144 px) and kill labels from your montages to train the kill detector. Never full clips, audio, file names or the killfeed. Packages upload in the background after each Auto Montage, only while sharing is on.
+- Turning it off removes any packages not yet sent. **Delete my data** removes everything stored for your install and makes a new install ID.
+- The installer has an unticked option that only opens this window on first start; nothing is sent until you agree in the app.
+- Privacy details: depthcut.com/privacy.html (EU storage, deleted after 2 years at the latest).
+
+### Fixes
+- Media grid tiles keep the audio-track suffix of a game-audio copy (e.g. "… (Game)") visible when the name is cut short, so the copies no longer look like duplicates of the clip.
+- Auto Montage's 16:9 cut stays 1920×1080 when a 9:16 timeline is open (making a second montage right after the first boxed the wide cut into a tall frame).
+
 ## [0.1.2-alpha] — 2026-11-29
 
 ### Auto Montage (alpha, *File → Auto Montage*)
