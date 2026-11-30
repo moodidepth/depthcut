@@ -14,7 +14,7 @@
 
 Drop in your clips and a song. Depthcut finds the kills, cuts on the drop and the strong beats, pins each kill to a beat with speed ramps, and builds a 16:9 cut and a 9:16 Short with a beat-matched outro. Everything runs on your PC.
 
-- **Kill detection:** reads Medal's kill bookmarks, or watches the Valorant killfeed and kill banner itself.
+- **Kill detection:** compatible with Medal SQL (Full Explanation w/ Graphic soon).
 - **9:16 layouts:** Feed Top + Square with a stacked killfeed card, kill zooms, and Center Fit with a blurred background.
 - **Styles:** clean, aggressive and chill, with whip and zoom transitions. Pick the song's drop on its waveform.
 - Valorant only for now. The example on the right (click it to play) is a real Auto Montage export.
