@@ -261,3 +261,16 @@ dialog.thanks-modal .close {
 .footer a { color: #9aa2b0; }
 .preset { margin-top: 12px; }
 .preset .muted { color: var(--muted); }
+
+/* privacy / legal page */
+.legal .wrap { max-width: 760px; }
+.legal h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 12px; }
+.legal h2 { font-size: 20px; margin: 32px 0 8px; }
+.legal p, .legal li { color: var(--muted); line-height: 1.65; }
+.legal strong, .legal em { color: var(--text); }
+.legal ul { padding-left: 20px; }
+.legal li + li { margin-top: 6px; }
+.legal .muted { margin-top: 32px; font-size: 14px; }
+
+/* pack not on sale yet */
+.btn-soon { cursor: default; opacity: .65; border-color: var(--line); background: transparent; color: var(--muted); }

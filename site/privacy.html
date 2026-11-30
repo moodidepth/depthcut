@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Depthcut</title>
+<meta name="description" content="What Depthcut's optional Auto Montage training-data sharing sends, where it is stored, how long, and how to turn it off or delete it.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="canonical" href="https://depthcut.com/privacy.html">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="28" height="28">Depthcut</a>
+    <nav aria-label="Main">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="packs.html">Packs</a>
+      <a href="https://github.com/moodidepth/depthcut">GitHub</a>
+      <a class="nav-cta" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="section legal">
+  <div class="wrap">
+    <h1>Privacy: Auto Montage training data</h1>
+    <p class="lede">Depthcut runs on your PC and doesn't send your videos anywhere. This page covers the one optional feature that sends data: <strong>Help Improve Auto Montage</strong>. It is off unless you turn it on.</p>
+
+    <h2>What it's for</h2>
+    <p>Auto Montage finds kills by reading the game's kill banner. Small samples from real montages help train and test that detector so it misses fewer kills and finds fewer false ones. The data is used only for that.</p>
+
+    <h2>What is sent</h2>
+    <p>After each Auto Montage, while sharing is on:</p>
+    <ul>
+      <li>Small crops (128×144 px, 4 per second) of the kill-banner area at the bottom centre of the screen: a few seconds around each kill it found, and a few seconds without kills.</li>
+      <li>The kill times and where they came from (Medal bookmark, HUD or audio), and the clip's length, resolution and frame rate.</li>
+      <li>Later, which of the montage's cuts you kept, trimmed or deleted.</li>
+      <li>The Depthcut version and a random install ID. The ID is made up on your PC, isn't derived from your name, accounts or hardware, and is replaced when you delete your data.</li>
+    </ul>
+
+    <h2>What is never sent</h2>
+    <p>Your videos or audio, file or folder names, project names, the killfeed (it shows player names), the rest of the screen, or anything else from your PC. The crops can occasionally show other text that the game puts in that spot.</p>
+
+    <h2>Who is responsible</h2>
+    <p>Depthcut is made by Moodi Depth, who is the controller for this data. Questions and requests: <a href="mailto:contact@depthcut.com">contact@depthcut.com</a>.</p>
+
+    <h2>Legal basis</h2>
+    <p>Your consent (GDPR Art. 6(1)(a)), given by ticking <em>Share Auto Montage training data</em> in Depthcut (Help → Help Improve Auto Montage). Ticking the box in the installer only opens that window on first start; nothing is sent until you turn it on there. Depthcut works the same with sharing off. You can withdraw consent at any time; that doesn't affect uploads made before.</p>
+    <p>Your IP address reaches the server with each upload. It is used only in the moment to limit how many uploads one machine can make (legitimate interest in keeping the service from being flooded, Art. 6(1)(f)) and isn't stored with the data or logged by Depthcut.</p>
+
+    <h2>Where and how long</h2>
+    <p>Uploads go to a Cloudflare Worker and are stored in a Cloudflare R2 bucket in the EU jurisdiction. Cloudflare, Inc. acts as processor under its data processing terms. Stored files are filed under a one-way hash of the install ID. Everything is deleted automatically after 2 years at the latest, or earlier once it is no longer needed. Data is not sold or shared with anyone else.</p>
+
+    <h2>Turning it off and deleting your data</h2>
+    <ul>
+      <li><strong>Off:</strong> untick the box in Help → Help Improve Auto Montage. Nothing more is sent and any not-yet-sent packages on your PC are removed.</li>
+      <li><strong>Delete:</strong> click <em>Delete my data</em> in the same window. The server removes everything stored for your install ID, sharing turns off and a new ID is made.</li>
+      <li>Packages waiting on your PC are kept in <code>%APPDATA%\Depthcut\training_share\outbox</code> and are removed after 30 days if they couldn't be sent.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You have the right to access, correct, delete and restrict processing of your data, to data portability, and to withdraw consent. For anything beyond the in-app buttons, email <a href="mailto:contact@depthcut.com">contact@depthcut.com</a> with your install ID (in <code>%APPDATA%\Depthcut\training_share.json</code>) so the data can be found. Please don't post your install ID in public GitHub issues. You can also complain to the data protection authority in your country.</p>
+
+    <h2>Changes</h2>
+    <p>If what is collected changes, Depthcut asks for your consent again before sending anything under the new terms.</p>
+    <p class="muted">Last updated: 30 November 2026</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Moodi Depth · All rights reserved · <a href="https://github.com/moodidepth/depthcut/blob/main/LICENSE">License</a></span>
+    <span><a href="index.html">Home</a> · <a href="packs.html">Packs</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/moodidepth/depthcut/releases">Releases</a> · <a href="https://github.com/moodidepth/depthcut/issues">Report Issue</a></span>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
