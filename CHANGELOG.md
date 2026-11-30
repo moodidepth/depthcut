@@ -5,6 +5,23 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2-alpha.2] — 2026-11-30
+
+### Beat Sync
+- **One-click Beat Sync** (timeline toolbar, ♫ Beat Sync, and the Markers menu): lands every kill on a beat of the music in one undo step. If the timeline has no Beat markers yet, it analyses the song first; if it has no Kill markers, it scans the gameplay clips first, then syncs. Three modes: **Cut + ramp** (default) trims clip heads and tails onto beats at 1× speed, then speed-ramps any kill still off the beat. **Cut only** keeps every clip at 1×. **Ramp only** is the old Auto-Sync Kills to Beats. The music stays in place throughout.
+
+### Auto Montage
+- **Skip clips longer than 15 min / 30 min / 1 h / 1 h 30 min:** a new Auto Montage checkbox leaves out long recordings (whole matches, streams) before any reading starts, so a folder of short clips with a few VODs mixed in stays quick. Off by default; the summary says how many were skipped.
+- **Clips with no kill in sight are skipped after 15 s:** if reading a clip's killfeed and kill banner finds no kill within 15 seconds, the clip is skipped, so one odd or very long clip can't stall the montage. A kill found in time lets the scan finish, and clips with Medal bookmarks are never cut short. The summary says how many clips were skipped this way. In tests, a blank 10-minute video is now skipped after 15 s (it took 24 s before, because its audio was decoded first), and real clips still find their kills in 3–7 s. Each scan also reads at least 2 minutes of footage before it may give up, so a slow PC can't drop a normal-length clip: on 41 Valorant clips without Medal bookmarks (33 with kills, 97 kills), squeezing the limit to 3 s and 2 s (like a PC 5–7× slower) used to lose 4 and 13 clips; it now loses none even at 1 s.
+- **Kill banners read at 8 fps** with new nets trained on ~1,570 Medal clips (was 24). When the killfeed shows no own rows, the banner fallback now finds 64 of 69 benchmark kills with 3 false finds (was 60 and 5). Scanning a clip's banner takes about twice the decode work.
+- **Long montages fill their length:** the moment cap now grows with the target length, so a 90 s montage is no longer cut off at about 45 s.
+- **No more kills seen while spectating:** a kill seen after the player died (spectating a teammate; Medal bookmarks those too) is dropped when the clip is analysed. The death screen's red "KILLED BY" bar gives it away. In a 90 s test on 41 clips, 4 of 26 moments had been spectated kills.
+- **Fewer, longer shots:** kills from one clip play as one continuous shot unless cutting the walk between them would skip 4 s or more. Beat velocity ramps the walk onto the beat instead.
+- **Every kill gets its moment:** a segment cut short by a death, a menu or the next kill now holds at least about half a second after its last kill. A kill that can't get that hold is left out. A death now cuts just before the death screen, up to 1.2 s after the kill (was 0.45 s).
+- **A strong ending at full length:** the closing moment must have room for its long final hold, so the montage no longer ends on a sub-second fragment. When the kills run out before the target length, lead-ins and holds grow up to 2× to fill it.
+- **Medal kills on the right frame:** Medal bookmarks land on whole seconds (two kills can share one). In Valorant, kills with no gunshot near the bookmark now snap to their own killfeed row or kill banner.
+- **2K / 3K / 4K labels everywhere:** every kill after the first in a streak counts up, whatever found it. Medal clips that call every kill "Kill" were showing "Kill Kill Kill".
+
 ## [0.1.2-alpha.1] — 2026-11-30 (hotfix)
 
 ### Help Improve Auto Montage (opt-in, off by default)
