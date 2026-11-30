@@ -7,6 +7,9 @@ versions follow [SemVer](https://semver.org/).
 
 ## [0.1.2-alpha.2] — 2026-11-30
 
+### Export (update, 2026-12-01, same version)
+- **Says why a GPU encoder is missing:** when the graphics card's own encoders (NVIDIA NVENC, AMD AMF or Intel Quick Sync) don't show up in the Video codec list, the Render window now says so with FFmpeg's reason, for example an NVIDIA driver older than the one FFmpeg needs (update the driver, then restart Depthcut). Before, they were dropped silently. Every failed encoder test is also written to the log (`%APPDATA%\Depthcut\logs`).
+
 ### Auto Montage (update, 2026-11-30, same version)
 - **Kill scans about 4x faster:** clips are read several at a time (up to 4, fewer on smaller CPUs), and the Valorant HUD readers only bring the frames they look at (about 8 a second) off the GPU instead of all 60. 41 test clips went from 216 s to 56 s with the same 97 kills found. Set `DEPTHCUT_HUD_DECODE=cpu` to use the old path, or `DEPTHCUT_SCAN_WORKERS=N` to choose how many clips to read at once.
 - **Remembers scanned clips:** running Auto Montage again on the same folder (another song, another length) reuses each clip's kills instead of reading it again: the 41-clip rerun took under a second. A clip is read afresh when it, its Medal bookmarks, the kill settings or the Depthcut version change. Clips that hit the read limit are not remembered.
