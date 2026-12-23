@@ -51,6 +51,12 @@ code { font: 0.9em/1 ui-monospace, "Cascadia Code", Consolas, monospace; backgro
 @media (max-width: 720px) {
   .nav nav a:not(.nav-cta):not(.nav-keep) { display: none; }
 }
+@media (max-width: 420px) {
+  .nav .wrap { padding: 0 14px; }
+  .nav-inner { gap: 8px; }
+  .nav nav { gap: 0; }
+  .nav nav a { padding: 6px 8px; font-size: 14px; }
+}
 
 /* Hero */
 .hero {
