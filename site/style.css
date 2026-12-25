@@ -298,7 +298,8 @@ code { font: 0.88em/1.4 "Cascadia Code", ui-monospace, Consolas, monospace; back
 .hash { overflow-wrap: anywhere; }
 .clip { position: relative; margin: 18px 0 0; padding: 10px; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-inner); background: #0b0915; }
-.clip .btn { position: absolute; right: 24px; bottom: 24px; }
+.clip .btn { position: absolute; right: 24px; top: 24px; }
+.clip figcaption { padding: 14px 16px 8px; color: var(--muted); font-size: 16px; }
 .dl-notes a { color: inherit; }
 .legal ul { padding-left: 22px; margin-top: 8px; display: grid; gap: 8px; }
 
