@@ -20,7 +20,7 @@ reduced.addEventListener("change", showMotion);
 const REEL_DOWNLOAD = {
   version: "1.0.4",
   size: "55 MB",
-  sha256: "eb321b448115033ea2e8886a3e5e1475ecd7d569de826e7efbf9b87da6cd4c3f",  // of the installer
+  sha256: "0a05adcbff0fc61c19ed3434d90f7799bdf9a1cc41d79038406e790bb4e6dc14",  // of the installer
 };
 
 if (REEL_DOWNLOAD.version) {
