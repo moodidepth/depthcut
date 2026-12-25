@@ -1,3 +1,16 @@
+// Motion. Windows' "animations off" keeps everything still. ?motion=on turns
+// motion on in this browser anyway, ?motion=off takes that back.
+const motionAsked = new URLSearchParams(location.search).get("motion");
+let motionOn = motionAsked === "on";
+try {
+  if (motionAsked === "on") localStorage.setItem("motion", "on");
+  else if (motionAsked === "off") localStorage.removeItem("motion");
+  else motionOn = localStorage.getItem("motion") === "on";
+} catch { /* private window */ }
+if (motionOn) document.documentElement.dataset.motion = "on";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const calm = reduced.matches && !motionOn;
+
 // =========================================================================
 // Reel.gg download. Empty url = "coming soon" everywhere on the site.
 // To release: fill in all three values. Nothing else has to change.
@@ -118,8 +131,6 @@ if (viewer) {
   });
 }
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 // Light and dark. The first look follows Windows, the button is remembered.
 const root = document.documentElement;
 function applyTheme() {
@@ -196,3 +207,139 @@ if (!calm && "IntersectionObserver" in window) {
   }), { threshold: 0.35 });
   document.querySelectorAll("video[loop]").forEach((v) => seen.observe(v));
 }
+
+// Smooth scrolling: the mouse wheel glides, and links to a section on this
+// page ease there. Touch, touchpads and the keyboard stay as the browser does them.
+(() => {
+  const page = document.documentElement;
+  const still = () => reduced.matches && !motionOn;
+  page.dataset.glide = ""; // stops CSS scroll-behavior from fighting the script
+
+  let frame = 0; // running animation frame, 0 while at rest
+  let set = 0; // where the last step really left the page
+  let target = 0; // where the wheel is heading
+  let pos = 0;
+  let padUntil = 0;
+
+  const max = () => Math.max(0, page.scrollHeight - page.clientHeight);
+  const clamp = (y) => Math.max(0, Math.min(max(), y));
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  // Calls step(time) every frame until it returns false, or until something
+  // else (scrollbar, keyboard) has moved the page.
+  const run = (step) => {
+    stop();
+    set = scrollY;
+    const tick = (time) => {
+      if (Math.abs(scrollY - set) > 2) { frame = 0; return; }
+      const [y, more] = step(time);
+      scrollTo({ top: y, behavior: "instant" });
+      set = scrollY;
+      frame = more ? requestAnimationFrame(tick) : 0;
+    };
+    frame = requestAnimationFrame(tick);
+  };
+
+  let wheeling = false;
+  const wheelTo = (delta) => {
+    if (!frame || !wheeling || Math.abs(scrollY - set) > 2) {
+      pos = target = scrollY;
+    } else if (delta * (target - pos) < 0) {
+      target = pos; // turned around: no leftover from the other direction
+    }
+    target = clamp(target + delta);
+    if (frame && wheeling) return;
+    wheeling = true;
+    let before;
+    run((time) => {
+      const dt = before === undefined ? 16.7 : Math.min(64, time - before);
+      before = time;
+      target = clamp(target);
+      pos += (target - pos) * (1 - Math.exp(-dt / 90));
+      const more = Math.abs(target - pos) > 0.5;
+      return [more ? pos : target, more];
+    });
+  };
+
+  // Something under the pointer that scrolls by itself keeps the wheel.
+  const scrollsItself = (node) => {
+    for (let el = node instanceof Element ? node : null; el && el !== document.body && el !== page; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true;
+    }
+    return false;
+  };
+
+  // A mouse wheel reports lines or pages, or whole notches: wheelDelta in
+  // steps of 120 and a sizeable delta. Touchpads send small or uneven values.
+  const fromMouse = (e, mode) => {
+    if (mode !== 0) return true;
+    const raw = Math.abs(e.wheelDeltaY || 0);
+    return raw >= 120 && raw % 120 === 0 && Math.abs(e.deltaY) >= 50;
+  };
+
+  addEventListener("wheel", (e) => {
+    const mode = e.deltaMode; // read first: Firefox then keeps its line units
+    if (still() || e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey || e.deltaX || !e.deltaY) return stop();
+    const mouse = fromMouse(e, mode);
+    // one touchpad-like event keeps the rest of that swipe native
+    if (!mouse || (mode === 0 && e.timeStamp < padUntil)) {
+      padUntil = e.timeStamp + 400;
+      return stop();
+    }
+    if (document.querySelector("dialog[open]") || scrollsItself(e.target) ||
+        getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(page).overflowY === "hidden") return stop();
+    e.preventDefault();
+    wheelTo(e.deltaY * (mode === 1 ? 40 : mode === 2 ? innerHeight * 0.9 : 1));
+  }, { passive: false });
+
+  ["keydown", "pointerdown", "touchstart"].forEach((type) => addEventListener(type, stop, { capture: true, passive: true }));
+
+  // Where a section rests at the top. Uses the layout position, so the reveal
+  // animation's offset doesn't count.
+  const restingPlace = (el) => {
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    const px = (v) => parseFloat(v) || 0;
+    return clamp(y - px(getComputedStyle(el).scrollMarginTop) - px(getComputedStyle(page).scrollPaddingTop));
+  };
+  const samePath = (p) => p.replace(/\/index\.html$/, "/");
+
+  addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || still()) return;
+    const link = e.target.closest?.("a[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const url = new URL(link.href);
+    if (!url.hash || url.origin !== location.origin || url.search !== location.search || samePath(url.pathname) !== samePath(location.pathname)) return;
+    const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el && url.hash !== "#top") return;
+    e.preventDefault();
+    // full path: a bare hash would be resolved against <base href="/">
+    if (url.hash !== location.hash) history.pushState(null, "", location.pathname + location.search + url.hash);
+
+    // focus moves to the section, as with a normal link
+    const focus = el || document.body;
+    if (!focus.hasAttribute("tabindex") && focus.tabIndex < 0) {
+      focus.setAttribute("tabindex", "-1");
+      focus.dataset.glideFocus = "";
+      focus.addEventListener("blur", () => {
+        focus.removeAttribute("tabindex");
+        delete focus.dataset.glideFocus;
+      }, { once: true });
+    }
+    focus.focus({ preventScroll: true });
+
+    const from = scrollY;
+    const to = () => (el ? restingPlace(el) : 0);
+    const time = 600 + Math.min(300, Math.abs(to() - from) / 10);
+    let start;
+    wheeling = false;
+    run((now) => {
+      start ??= now - 16.7;
+      const t = Math.min(1, (now - start) / time);
+      const k = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+      return [from + (to() - from) * k, t < 1];
+    });
+  });
+})();
