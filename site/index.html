@@ -60,8 +60,7 @@
     </div>
     <p class="meta" data-reel-meta>No account and no watermark. Clips stay on your PC.</p>
     <div class="dl-notes" data-reel="live" hidden>
-      <p>Windows may show <b>"Windows protected your PC"</b>, because Reel isn't signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p>
-      <p data-reel-sha hidden>SHA-256 of the installer: <code></code></p>
+      <p>New app, so Windows may ask first: More info, then Run anyway. <a href="/#windows-warning">Why?</a></p>
       <p><a href="reel-privacy.html">Privacy</a> · <a href="third-party-notices.txt">Third-party notices</a></p>
     </div>
     <figure class="window shot"><img data-dark="img/reel-player-dark.webp" data-light="img/reel-player-light.webp" src="img/reel-player-dark.webp" width="1830" height="1122" alt="The Reel player with a Deadlock clip at the moment of a kill, kill markers on the timeline and separate volume for game and microphone" fetchpriority="high"></figure>
@@ -123,7 +122,8 @@
     <div class="head"><h2>Good to know</h2></div>
     <div class="faq">
       <details class="window" data-reel="soon"><summary>When can I get it?</summary><p>There is no date yet. Reel is being tested, and the download will appear on this page.</p></details>
-      <details class="window" data-reel="live" hidden><summary>Why does Windows warn me?</summary><p>The installer isn't code-signed yet, so Windows may show <i>"Windows protected your PC"</i>. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+      <details class="window" id="windows-warning" data-reel="live" hidden><summary>Why does Windows warn me?</summary><p>The installer isn't code-signed yet, so Windows may show <i>"Windows protected your PC"</i>. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+      <details class="window" data-reel-sha hidden><summary>How do I check the file?</summary><p>Open PowerShell in your Downloads folder and run <code>Get-FileHash <span data-reel-file></span></code>. The result should be this SHA-256:</p><p><code class="hash" data-reel-hash></code></p></details>
       <details class="window"><summary>Does it cost performance?</summary><p>The kill detector is too small to feel. Recording itself needs a little room: with the graphics card already at its limit, our test lost about 5% of the frames when recording only the game and about 7% for the whole screen.</p></details>
       <details class="window"><summary>Which games does it know?</summary><p>You can record any game. Reel is being optimized for Deadlock, and that is where automatic kill clips get the most work. Counter-Strike 2 and Dota 2 have them as well. Valorant and League of Legends are planned once Reel is registered with Riot Games.</p></details>
       <details class="window"><summary>What leaves my PC?</summary><p>Your clips don't. Reel asks once whether you want to share usage data, such as games played and app errors. If you don't agree, none of it is sent. Reel does check for updates either way. The <a href="reel-privacy.html">privacy page</a> lists everything.</p></details>

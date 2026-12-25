@@ -105,7 +105,7 @@ code { font: 0.88em/1.4 "Cascadia Code", ui-monospace, Consolas, monospace; back
 .theme .moon, :root[data-theme="light"] .theme .sun { display: none; }
 :root[data-theme="light"] .theme .moon { display: block; }
 
-.notch { position: absolute; top: 0; left: 50%; translate: -50% 0; color: #fff; }
+.notch { position: absolute; top: 0; left: 50%; width: max-content; translate: -50% 0; color: #fff; }
 .notch summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px;
   min-width: 190px; height: 36px; padding: 0 22px; font-size: 14px;
@@ -295,7 +295,10 @@ code { font: 0.88em/1.4 "Cascadia Code", ui-monospace, Consolas, monospace; back
 .legal code { overflow-wrap: anywhere; }
 .legal ol { padding-left: 22px; margin-top: 8px; display: grid; gap: 8px; }
 .dl-notes { max-width: 620px; margin: 14px auto 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; color: var(--on-wall); }
-.dl-notes code { overflow-wrap: anywhere; font-size: 13px; }
+.hash { overflow-wrap: anywhere; }
+.clip { position: relative; margin: 18px 0 0; padding: 10px; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-inner); background: #0b0915; }
+.clip .btn { position: absolute; right: 24px; bottom: 24px; }
 .dl-notes a { color: inherit; }
 .legal ul { padding-left: 22px; margin-top: 8px; display: grid; gap: 8px; }
 

@@ -31,10 +31,9 @@ if (REEL_DOWNLOAD.version) {
   document.querySelectorAll("[data-reel-meta]").forEach((el) => {
     el.textContent = ["Version " + version, "Windows 10/11, 64-bit", size].filter(Boolean).join(" · ") + ". No account and no watermark.";
   });
-  document.querySelectorAll("[data-reel-sha]").forEach((el) => {
-    el.hidden = !sha256;
-    el.querySelector("code").textContent = sha256;
-  });
+  document.querySelectorAll("[data-reel-sha]").forEach((el) => { el.hidden = !sha256; });
+  document.querySelectorAll("[data-reel-hash]").forEach((el) => { el.textContent = sha256; });
+  document.querySelectorAll("[data-reel-file]").forEach((el) => { el.textContent = url.split("/").pop(); });
 }
 
 // =========================================================================
@@ -213,7 +212,7 @@ if (!calm && "IntersectionObserver" in window) {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }), { threshold: 0.35 });
-  document.querySelectorAll("video[loop]").forEach((v) => seen.observe(v));
+  document.querySelectorAll("video[loop]:not([data-clip])").forEach((v) => seen.observe(v));
 }
 
 // Smooth scrolling: the mouse wheel glides, and links to a section on this
@@ -351,3 +350,35 @@ if (!calm && "IntersectionObserver" in window) {
     });
   });
 })();
+
+// A link to a question opens it.
+const openQuestion = (hash) => {
+  const el = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (el instanceof HTMLDetailsElement && el.closest(".faq")) el.open = true;
+};
+openQuestion(location.hash);
+addEventListener("hashchange", () => openQuestion(location.hash));
+addEventListener("click", (e) => {
+  const link = e.target.closest?.("a[href*='#']");
+  if (link) openQuestion(new URL(link.href).hash);
+}, { capture: true });
+
+// Silent clip: loads when it comes into view, plays only while visible, and
+// waits for the button when motion is off.
+document.querySelectorAll("video[data-clip]").forEach((video) => {
+  const button = video.parentElement.querySelector("[data-clip-toggle]");
+  let paused = calm; // the visitor's choice
+  const load = () => { if (!video.src) video.src = video.dataset.clip; };
+  const show = () => { button.textContent = video.paused ? "Play" : "Pause"; };
+  const play = () => { load(); video.play().catch(show); };
+  video.addEventListener("play", show);
+  video.addEventListener("pause", show);
+  button.addEventListener("click", () => {
+    paused = !video.paused;
+    if (paused) video.pause(); else play();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+    else if (!paused) play();
+  }, { threshold: 0.35 }).observe(video);
+});
