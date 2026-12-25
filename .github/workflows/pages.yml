@@ -25,6 +25,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # The "Responsible" line of Reel's privacy page is kept out of this repository.
+      - name: Fill in the privacy page
+        env:
+          REEL_RESPONSIBLE: ${{ secrets.REEL_RESPONSIBLE }}
+        run: |
+          python3 - <<'PY'
+          import html, os, sys
+          page, token = "site/reel-privacy.html", "__REEL_RESPONSIBLE__"
+          who = os.environ["REEL_RESPONSIBLE"].strip()
+          if not os.path.exists(page): sys.exit()
+          text = open(page, encoding="utf-8").read()
+          if text.count(token) != 1: sys.exit("expected the placeholder exactly once")
+          if not who: sys.exit("secret REEL_RESPONSIBLE is not set")
+          open(page, "w", encoding="utf-8").write(text.replace(token, html.escape(who)))
+          PY
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
