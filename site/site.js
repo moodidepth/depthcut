@@ -18,9 +18,9 @@ reduced.addEventListener("change", showMotion);
 // New release: change version, size and sha256 here. Nothing else.
 // =========================================================================
 const REEL_DOWNLOAD = {
-  version: "1.0.2",
+  version: "1.0.3",
   size: "55 MB",
-  sha256: "578fd6ecc7b34066ee5ae3a3c11ba572ddb941ff99739969f61d11601fc1631f",  // of the installer
+  sha256: "f95fb23c97e6c3f213e084a58da6a8b5327f17099a77f563887b29e557354192",  // of the installer
 };
 
 if (REEL_DOWNLOAD.version) {
