@@ -7,9 +7,11 @@ try {
   else if (motionAsked === "off") localStorage.removeItem("motion");
   else motionOn = localStorage.getItem("motion") === "on";
 } catch { /* private window */ }
-if (motionOn) document.documentElement.dataset.motion = "on";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const calm = reduced.matches && !motionOn;
+const showMotion = () => { document.documentElement.dataset.motion = reduced.matches && !motionOn ? "off" : "on"; };
+showMotion();
+reduced.addEventListener("change", showMotion);
 
 // =========================================================================
 // Reel.gg download. Empty url = "coming soon" everywhere on the site.
@@ -257,7 +259,7 @@ if (!calm && "IntersectionObserver" in window) {
       const dt = before === undefined ? 16.7 : Math.min(64, time - before);
       before = time;
       target = clamp(target);
-      pos += (target - pos) * (1 - Math.exp(-dt / 90));
+      pos += (target - pos) * (1 - Math.exp(-dt / 140));
       const more = Math.abs(target - pos) > 0.5;
       return [more ? pos : target, more];
     });
@@ -332,7 +334,7 @@ if (!calm && "IntersectionObserver" in window) {
 
     const from = scrollY;
     const to = () => (el ? restingPlace(el) : 0);
-    const time = 600 + Math.min(300, Math.abs(to() - from) / 10);
+    const time = 800 + Math.min(400, Math.abs(to() - from) / 8);
     let start;
     wheeling = false;
     run((now) => {
