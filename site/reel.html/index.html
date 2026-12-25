@@ -59,6 +59,11 @@
       <a class="btn btn-glass" href="reel.html/#deadlock">See the detector</a>
     </div>
     <p class="meta" data-reel-meta>No account and no watermark. Clips stay on your PC.</p>
+    <div class="dl-notes" data-reel="live" hidden>
+      <p>Windows may show <b>"Windows protected your PC"</b>, because Reel isn't signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+      <p data-reel-sha hidden>SHA-256 of the installer: <code></code></p>
+      <p><a href="reel-privacy.html">Privacy</a> · <a href="third-party-notices.txt">Third-party notices</a></p>
+    </div>
     <figure class="window shot"><img data-dark="img/reel-player-dark.webp" data-light="img/reel-player-light.webp" src="img/reel-player-dark.webp" width="1830" height="1122" alt="The Reel player with a Deadlock clip at the moment of a kill, kill markers on the timeline and separate volume for game and microphone" fetchpriority="high"></figure>
   </div>
 </section>
@@ -97,6 +102,7 @@
         <h2>From match to clip</h2>
         <p class="muted">All your clips, sorted by game. In any game, one key saves what just happened, because Reel already has it.</p>
         <p class="muted">Marked a kill wrong? Fix it with a click.</p>
+        <p class="muted">There are also free custom Deadlock skins, on the Skins page inside Reel.</p>
       </div>
       <div class="pic"><img data-dark="img/reel-library-dark.webp" data-light="img/reel-library-light.webp" src="img/reel-library-dark.webp" width="1830" height="1122" alt="The Reel library with Deadlock and Counter-Strike 2 clips" loading="lazy"></div>
     </article>
@@ -120,9 +126,10 @@
       <details class="window" data-reel="live" hidden><summary>Why does Windows warn me?</summary><p>The installer isn't code-signed yet, so Windows may show <i>"Windows protected your PC"</i>. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
       <details class="window"><summary>Does it cost performance?</summary><p>The kill detector is too small to feel. Recording itself needs a little room: with the graphics card already at its limit, our test lost about 5% of the frames when recording only the game and about 7% for the whole screen.</p></details>
       <details class="window"><summary>Which games does it know?</summary><p>You can record any game. Reel is being optimized for Deadlock, and that is where automatic kill clips get the most work. Counter-Strike 2 and Dota 2 have them as well. Valorant and League of Legends are planned once Reel is registered with Riot Games.</p></details>
-      <details class="window"><summary>What leaves my PC?</summary><p>Your clips don't. Reel asks once whether you want to share usage data, such as games played and app errors. If you don't agree, none of it is sent.</p></details>
+      <details class="window"><summary>What leaves my PC?</summary><p>Your clips don't. Reel asks once whether you want to share usage data, such as games played and app errors. If you don't agree, none of it is sent. Reel does check for updates either way. The <a href="reel-privacy.html">privacy page</a> lists everything.</p></details>
       <details class="window"><summary>Does it touch my games?</summary><p>No. Reel records the picture and sound with standard Windows functions. It doesn't read game memory or put anything into the game.</p></details>
-      <details class="window"><summary>What PC do I need?</summary><p>Windows and a graphics card that can record video. So far Reel has been tested on NVIDIA. AMD and Intel are built in, but still need testing.</p></details>
+      <details class="window"><summary>What is Reel built with?</summary><p>Reel uses FFmpeg for video. FFmpeg is free software under the LGPL, runs as a separate program next to Reel and can be replaced with your own build. <mark>[TO BE ADDED: FFmpeg source link]</mark> All licences are in the <a href="third-party-notices.txt">third-party notices</a>.</p></details>
+      <details class="window"><summary>What PC do I need?</summary><p>Windows 10 or 11, 64-bit, and a graphics card that can record video. So far Reel has been tested on NVIDIA. AMD and Intel are built in, but still need testing.</p></details>
     </div>
   </div>
 </section>
@@ -146,7 +153,7 @@
   <div class="wrap">
     <div class="row">
       <span>© 2026 Moodi Depth. All rights reserved.</span>
-      <nav aria-label="Footer"><a href="/">Reel.gg</a><a href="depthcut.html">Depthcut</a><a href="packs.html">Packs</a><a href="privacy.html">Privacy</a><a href="https://github.com/moodidepth/depthcut/blob/main/LICENSE">License</a><a href="https://github.com/moodidepth/depthcut/releases">Releases</a><a href="https://github.com/moodidepth/depthcut/issues">Report an issue</a></nav>
+      <nav aria-label="Footer"><a href="/">Reel.gg</a><a href="depthcut.html">Depthcut</a><a href="packs.html">Packs</a><a href="reel-privacy.html">Reel privacy</a><a href="privacy.html">Depthcut privacy</a><a href="https://github.com/moodidepth/depthcut/blob/main/LICENSE">License</a><a href="https://github.com/moodidepth/depthcut/releases">Releases</a><a href="https://github.com/moodidepth/depthcut/issues">Report an issue</a></nav>
     </div>
     <p class="credit">Reel.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Reel.gg is not affiliated with Valve. All other names belong to their owners.</p>
   </div>

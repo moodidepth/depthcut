@@ -14,20 +14,26 @@ showMotion();
 reduced.addEventListener("change", showMotion);
 
 // =========================================================================
-// Reel.gg download. Empty url = "coming soon" everywhere on the site.
-// To release: fill in all three values. Nothing else has to change.
+// Reel.gg download. Empty version = "coming soon" everywhere on the site.
+// New release: change version, size and sha256 here. Nothing else.
 // =========================================================================
 const REEL_DOWNLOAD = {
-  url: "",      // full https address of the installer
-  version: "",  // for example "1.1.1"
-  size: "",     // for example "72 MB"
+  version: "1.1.2",
+  size: "",    // for example "72 MB"
+  sha256: "",  // of the installer, 64 characters
 };
 
-if (/^https:\/\//.test(REEL_DOWNLOAD.url)) {
+if (REEL_DOWNLOAD.version) {
+  const { version, size, sha256 } = REEL_DOWNLOAD;
+  const url = `https://api.depthcut.com/v1/reel/releases/Reel-v${version}-win64-setup.exe`;
   document.querySelectorAll("[data-reel]").forEach((el) => { el.hidden = el.dataset.reel !== "live"; });
-  document.querySelectorAll("[data-reel-link]").forEach((el) => { el.href = REEL_DOWNLOAD.url; });
+  document.querySelectorAll("[data-reel-link]").forEach((el) => { el.href = url; });
   document.querySelectorAll("[data-reel-meta]").forEach((el) => {
-    el.textContent = `Version ${REEL_DOWNLOAD.version}, ${REEL_DOWNLOAD.size}. No account and no watermark. Clips stay on your PC.`;
+    el.textContent = ["Version " + version, "Windows 10/11, 64-bit", size].filter(Boolean).join(" · ") + ". No account and no watermark.";
+  });
+  document.querySelectorAll("[data-reel-sha]").forEach((el) => {
+    el.hidden = !sha256;
+    el.querySelector("code").textContent = sha256;
   });
 }
 

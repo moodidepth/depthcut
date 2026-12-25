@@ -287,6 +287,16 @@ code { font: 0.88em/1.4 "Cascadia Code", ui-monospace, Consolas, monospace; back
 .legal p, .legal li { color: var(--muted); }
 .legal strong, .legal em { color: var(--text); }
 .legal .lede { margin-top: 16px; font-size: 18px; }
+.legal .table { overflow-x: auto; margin-top: 12px; }
+.legal table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; min-width: 150px; }
+.legal td { color: var(--muted); }
+.legal p { margin-top: 12px; }
+.legal code { overflow-wrap: anywhere; }
+.legal ol { padding-left: 22px; margin-top: 8px; display: grid; gap: 8px; }
+.dl-notes { max-width: 620px; margin: 14px auto 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; color: var(--on-wall); }
+.dl-notes code { overflow-wrap: anywhere; font-size: 13px; }
+.dl-notes a { color: inherit; }
 .legal ul { padding-left: 22px; margin-top: 8px; display: grid; gap: 8px; }
 
 /* ---- Footer ---- */
